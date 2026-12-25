@@ -1,0 +1,6 @@
+# 运行期临时快照与未完成暂存文件（不提交到 Git）
+workspace/state/last_snapshot.md
+workspace/state/*.pending.json
+__pycache__/
+*.pyc
+.DS_Store

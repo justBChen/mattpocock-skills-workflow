@@ -1,0 +1,29 @@
+{
+  "workflow_repo_url": "https://github.com/justBChen/mattpocock-skills-workflow.git",
+  "upstream": {
+    "id": "mattpocock-skills",
+    "url": "https://github.com/mattpocock/skills.git",
+    "branch": "main",
+    "path": "workspace/repos/mattpocock-skills"
+  },
+  "zh_skills": {
+    "url": "git@github.com:justBChen/mattpocock-skills-zh.git",
+    "github_slug": "justBChen/mattpocock-skills-zh",
+    "branch": "main",
+    "path": "workspace/output/mattpocock-skills-zh",
+    "meta_file": ".zh-sync-meta.json",
+    "exclude_paths": [
+      ".git",
+      "node_modules",
+      ".changeset",
+      ".github/workflows"
+    ]
+  },
+  "tutorial": {
+    "url": "git@github.com:justBChen/mattpocock-skills-tutorial.git",
+    "github_slug": "justBChen/mattpocock-skills-tutorial",
+    "branch": "main",
+    "path": "workspace/output/mattpocock-skills-tutorial",
+    "meta_file": ".tutorial-sync-meta.json"
+  }
+}

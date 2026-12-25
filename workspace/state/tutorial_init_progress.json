@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "current_phase": "idle",
+  "phases": [
+    "idle",
+    "prep_and_inventory",
+    "analyze_repos",
+    "plan_outline",
+    "write_chapters",
+    "finalize_and_handoff",
+    "completed"
+  ],
+  "tasks": []
+}

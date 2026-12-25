@@ -1,0 +1,64 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash workflow/scripts/bootstrap.sh*)",
+      "Bash(bash workflow/scripts/prep_tutorial_init.sh*)",
+      "Bash(bash workflow/scripts/prep_tutorial_sync.sh*)",
+      "Bash(bash workflow/scripts/prep_zh_init.sh*)",
+      "Bash(bash workflow/scripts/prep_zh_sync.sh*)",
+      "Bash(python3 workflow/scripts/guard.py*)",
+      "Bash(python3 workflow/scripts/check_style.py*)",
+      "Bash(python3 workflow/scripts/check_zh_skills.py*)",
+      "Bash(ls*)",
+      "Bash(find*)",
+      "Bash(wc*)",
+      "Bash(mkdir*)",
+      "Bash(cp*)",
+      "Bash(rm*)",
+      "Bash(git status*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git -C*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/reinject_context.sh"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto|manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre_compact.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post_write_check.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

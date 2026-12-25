@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "current_phase": "idle",
+  "phases": [
+    "idle",
+    "pull_and_diff",
+    "analyze_diff",
+    "map_impact",
+    "apply_updates",
+    "finalize_and_handoff",
+    "completed"
+  ],
+  "tasks": []
+}

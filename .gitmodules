@@ -1,0 +1,12 @@
+[submodule "workspace/repos/mattpocock-skills"]
+	path = workspace/repos/mattpocock-skills
+	url = https://github.com/mattpocock/skills.git
+	branch = main
+[submodule "workspace/output/mattpocock-skills-zh"]
+	path = workspace/output/mattpocock-skills-zh
+	url = git@github.com:justBChen/mattpocock-skills-zh.git
+	branch = main
+[submodule "workspace/output/mattpocock-skills-tutorial"]
+	path = workspace/output/mattpocock-skills-tutorial
+	url = git@github.com:justBChen/mattpocock-skills-tutorial.git
+	branch = main
