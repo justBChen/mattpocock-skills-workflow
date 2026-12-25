@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 '''中文版技能仓校验脚本：检查 SKILL.md frontmatter、name 一致性、JSON 合法性、全中文与禁类比。'''
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

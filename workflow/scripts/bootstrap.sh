@@ -41,10 +41,27 @@ def ensure_non_empty_remote(url: str, branch: str, title: str) -> None:
         subprocess.run(["git", "-C", str(seed), "push", "-u", "origin", branch], check=True)
 
 
+def is_in_git_index(rel_path: str) -> bool:
+    res = subprocess.run(
+        ["git", "-C", str(root_dir), "ls-files", "--stage", "--", rel_path],
+        capture_output=True,
+        text=True,
+    )
+    return res.returncode == 0 and bool(res.stdout.strip())
+
+
 def ensure_submodule(url: str, branch: str, rel_path: str, is_output: bool, title: str) -> None:
     target = root_dir / rel_path
     if target.exists() and (target / ".git").exists():
         print(f"OK: 子仓已存在 -> {rel_path}")
+        return
+    if is_in_git_index(rel_path):
+        print(f"INFO: 子仓已在 Git 索引中，正在拉取初始化 -> {rel_path}")
+        subprocess.run(
+            ["git", "-C", str(root_dir), "-c", "protocol.file.allow=always", "submodule", "update", "--init", "--recursive", "--", rel_path],
+            check=True,
+        )
+        print(f"OK: 已初始化既有子仓 -> {rel_path}")
         return
     if is_output:
         ensure_non_empty_remote(url, branch, title)
@@ -58,7 +75,7 @@ ensure_submodule(cfg["upstream"]["url"], cfg["upstream"]["branch"], cfg["upstrea
 ensure_submodule(cfg["zh_skills"]["url"], cfg["zh_skills"]["branch"], cfg["zh_skills"]["path"], True, "mattpocock-skills-zh")
 ensure_submodule(cfg["tutorial"]["url"], cfg["tutorial"]["branch"], cfg["tutorial"]["path"], True, "mattpocock-skills-tutorial")
 
-subprocess.run(["git", "-C", str(root_dir), "submodule", "update", "--init", "--recursive"], check=True)
+subprocess.run(["git", "-C", str(root_dir), "-c", "protocol.file.allow=always", "submodule", "update", "--init", "--recursive"], check=True)
 PYEOF
 
 bash "$ROOT_DIR/.claude/hooks/reinject_context.sh" > /dev/null
