@@ -1,6 +1,9 @@
 {
   "schema_version": 1,
-  "current_phase": "idle",
+  "current_phase": "completed",
+  "completed_at": "2026-12-25T14:52:00+00:00",
+  "zh_commit": "120a9c5",
+  "zh_pushed": true,
   "phases": [
     "idle",
     "prep_and_classify",
@@ -10,5 +13,201 @@
     "handoff",
     "completed"
   ],
-  "tasks": []
+  "upstream_sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "inventory": "workspace/state/zh_init_inventory.json",
+  "tasks": [
+    {
+      "id": "copy_exact",
+      "type": "copy",
+      "status": "done",
+      "count": 53,
+      "note": "按 zh_init_inventory.json 的 copy_exact_files 原样复制到中文版仓"
+    },
+    {
+      "id": "batch_a_root_agents",
+      "type": "translate",
+      "status": "done",
+      "files": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "GLOSSARY.md",
+        "README.md",
+        "SCOPE.md",
+        ".agents/install-block.md",
+        ".agents/invocation.md",
+        ".agents/writing-docs.md",
+        ".agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md",
+        ".agents/adr/0002-ship-as-a-claude-code-plugin.md",
+        ".out-of-scope/doc-landing-flow.md",
+        ".out-of-scope/frozen-misc-skills.md",
+        ".out-of-scope/grilling-question-metadata.md",
+        ".out-of-scope/harness-name-collisions.md",
+        ".out-of-scope/lazy-load-writing-for-agents.md",
+        ".out-of-scope/mainstream-issue-trackers-only.md",
+        ".out-of-scope/native-question-tool.md",
+        ".out-of-scope/new-skills.md",
+        ".out-of-scope/question-limits.md",
+        ".out-of-scope/setup-skill-verify-mode.md",
+        ".out-of-scope/subagent-recursion.md",
+        "docs/agents/triage-labels.md"
+      ]
+    },
+    {
+      "id": "batch_b_docs_engineering",
+      "type": "translate",
+      "status": "done",
+      "files": [
+        "docs/engineering/ask-matt.md",
+        "docs/engineering/code-review.md",
+        "docs/engineering/codebase-design.md",
+        "docs/engineering/diagnosing-bugs.md",
+        "docs/engineering/domain-modeling.md",
+        "docs/engineering/grill-with-docs.md",
+        "docs/engineering/implement-spec.md",
+        "docs/engineering/implement.md",
+        "docs/engineering/improve-codebase-architecture.md",
+        "docs/engineering/pr.md",
+        "docs/engineering/prototype.md",
+        "docs/engineering/research.md",
+        "docs/engineering/resolving-merge-conflicts.md",
+        "docs/engineering/retro.md",
+        "docs/engineering/setup-matt-pocock-skills.md",
+        "docs/engineering/tdd.md",
+        "docs/engineering/to-spec.md",
+        "docs/engineering/to-tickets.md",
+        "docs/engineering/triage.md",
+        "docs/engineering/wayfinder.md",
+        "docs/engineering/wizard.md"
+      ]
+    },
+    {
+      "id": "batch_c_docs_productivity_skills_eng1",
+      "type": "translate",
+      "status": "done",
+      "files": [
+        "docs/productivity/grill-me.md",
+        "docs/productivity/grilling.md",
+        "docs/productivity/handoff.md",
+        "docs/productivity/teach.md",
+        "docs/productivity/to-questionnaire.md",
+        "docs/productivity/wait-what.md",
+        "docs/productivity/writing-for-agents.md",
+        "skills/deprecated/README.md",
+        "skills/engineering/README.md",
+        "skills/engineering/ask-matt/PHASE-BOUNDARIES.md",
+        "skills/engineering/ask-matt/SKILL.md",
+        "skills/engineering/code-review/SKILL.md",
+        "skills/engineering/codebase-design/DEEPENING.md",
+        "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+        "skills/engineering/codebase-design/SKILL.md",
+        "skills/engineering/diagnosing-bugs/SKILL.md",
+        "skills/engineering/domain-modeling/ADR-FORMAT.md",
+        "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+        "skills/engineering/domain-modeling/SKILL.md",
+        "skills/engineering/grill-with-docs/SKILL.md",
+        "skills/engineering/implement/SKILL.md",
+        "skills/engineering/implement-spec/SKILL.md"
+      ]
+    },
+    {
+      "id": "batch_d_skills_eng2",
+      "type": "translate",
+      "status": "done",
+      "files": [
+        "skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
+        "skills/engineering/improve-codebase-architecture/SKILL.md",
+        "skills/engineering/pr/CREDITS.md",
+        "skills/engineering/pr/SKILL.md",
+        "skills/engineering/prototype/LOGIC.md",
+        "skills/engineering/prototype/SKILL.md",
+        "skills/engineering/prototype/UI.md",
+        "skills/engineering/research/SKILL.md",
+        "skills/engineering/retro/SKILL.md",
+        "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+        "skills/engineering/setup-matt-pocock-skills/domain.md",
+        "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
+        "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+        "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+        "skills/engineering/setup-matt-pocock-skills/triage-labels.md",
+        "skills/engineering/tdd/SKILL.md",
+        "skills/engineering/tdd/mocking.md",
+        "skills/engineering/tdd/tests.md"
+      ]
+    },
+    {
+      "id": "batch_e_skills_eng3_inprogress1",
+      "type": "translate",
+      "status": "done",
+      "files": [
+        "skills/engineering/to-spec/SKILL.md",
+        "skills/engineering/to-tickets/SKILL.md",
+        "skills/engineering/triage/AGENT-BRIEF.md",
+        "skills/engineering/triage/OUT-OF-SCOPE.md",
+        "skills/engineering/triage/SKILL.md",
+        "skills/engineering/wayfinder/SKILL.md",
+        "skills/engineering/wizard/SKILL.md",
+        "skills/in-progress/README.md",
+        "skills/in-progress/claude-handoff/SKILL.md",
+        "skills/in-progress/ea/SKILL.md",
+        "skills/in-progress/loop-me/SKILL.md",
+        "skills/in-progress/perfect-docs/SKILL.md",
+        "skills/in-progress/perfect-docs/examples.md"
+      ]
+    },
+    {
+      "id": "batch_f_inprogress2",
+      "type": "translate",
+      "status": "done",
+      "files": [
+        "skills/in-progress/perfect-docs/guides.md",
+        "skills/in-progress/perfect-docs/learn.md",
+        "skills/in-progress/perfect-docs/links.md",
+        "skills/in-progress/perfect-docs/reference.md",
+        "skills/in-progress/perfect-docs/style.md",
+        "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+        "skills/in-progress/software-factory/EXAMPLE-TASKS.md",
+        "skills/in-progress/software-factory/GIT-HOSTS.md",
+        "skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md",
+        "skills/in-progress/software-factory/RUNNERS.md",
+        "skills/in-progress/software-factory/SKILL.md",
+        "skills/in-progress/software-factory/TICKET-TRACKERS.md",
+        "skills/in-progress/writing-beats/SKILL.md",
+        "skills/in-progress/writing-fragments/SKILL.md",
+        "skills/in-progress/writing-shape/SKILL.md"
+      ]
+    },
+    {
+      "id": "batch_g_misc_productivity",
+      "type": "translate",
+      "status": "done",
+      "files": [
+        "skills/misc/README.md",
+        "skills/misc/git-guardrails-claude-code/SKILL.md",
+        "skills/misc/migrate-to-shoehorn/SKILL.md",
+        "skills/misc/scaffold-exercises/SKILL.md",
+        "skills/productivity/README.md",
+        "skills/productivity/grill-me/SKILL.md",
+        "skills/productivity/grilling/SKILL.md",
+        "skills/productivity/handoff/SKILL.md",
+        "skills/productivity/teach/LEARNING-RECORD-FORMAT.md",
+        "skills/productivity/teach/MISSION-FORMAT.md",
+        "skills/productivity/teach/RESOURCES-FORMAT.md",
+        "skills/productivity/teach/SKILL.md",
+        "skills/productivity/to-questionnaire/SKILL.md",
+        "skills/productivity/wait-what/SKILL.md",
+        "skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
+        "skills/productivity/writing-for-agents/SKILL.md"
+      ]
+    },
+    {
+      "id": "json_localize",
+      "type": "localize_json",
+      "status": "done",
+      "files": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json"
+      ]
+    }
+  ]
 }
