@@ -9,10 +9,8 @@ DIFF_MD="$STATE_DIR/zh_sync_diff.md"
 
 mkdir -p "$STATE_DIR"
 
-# 1. 硬性防呆检查（未完成首次迁移则直接阻断）
 (cd "$ROOT_DIR" && python3 "$ROOT_DIR/workflow/scripts/guard.py" --config "$CONFIG_FILE" --action sync-zh)
 
-# 2. 拉取上游子仓更新并对比基准 SHA
 python3 - "$ROOT_DIR" "$CONFIG_FILE" "$DIFF_JSON" "$DIFF_MD" << 'PYEOF'
 import json
 import subprocess
@@ -42,10 +40,7 @@ new_sha = subprocess.check_output(["git", "-C", str(up_dir), "rev-parse", "HEAD"
 now_iso = datetime.now(timezone.utc).isoformat()
 
 if old_sha == new_sha:
-    res = {
-        "checked_at": now_iso, "has_changes": False, "old_sha": old_sha, "new_sha": new_sha,
-        "commits": [], "translate_changes": [], "copy_changes": [], "delete_paths": [],
-    }
+    res = {"checked_at": now_iso, "has_changes": False, "old_sha": old_sha, "new_sha": new_sha, "commits": [], "translate_changes": [], "copy_changes": [], "delete_paths": []}
     diff_json_path.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     diff_md_path.write_text(f"# 中文版技能仓同步差异报告（{now_iso}）\n\n上游保持在 `{new_sha[:12]}`，无新提交。\n", encoding="utf-8")
     print("NO_CHANGES: 上游仓库无新提交，中文版项目已是最新。")
@@ -55,10 +50,7 @@ raw_log = subprocess.check_output(["git", "-C", str(up_dir), "log", "--oneline",
 commits = [l for l in raw_log.splitlines() if l.strip()]
 raw_diff = subprocess.check_output(["git", "-C", str(up_dir), "diff", "--name-status", f"{old_sha}..{new_sha}"], text=True).strip()
 
-translate_changes = []
-copy_changes = []
-delete_paths = []
-
+translate_changes, copy_changes, delete_paths = [], [], []
 for line in raw_diff.splitlines():
     parts = line.split("\t")
     if len(parts) < 2:
@@ -77,7 +69,6 @@ for line in raw_diff.splitlines():
     if eff_st == "D":
         delete_paths.append(target_p)
         continue
-
     suffix = Path(target_p).suffix.lower()
     if suffix in {".md", ".mdx"} or target_p.endswith(".claude-plugin/plugin.json") or Path(target_p).name == "marketplace.json":
         translate_changes.append({"status": eff_st, "path": target_p})
@@ -96,7 +87,6 @@ res = {
     "copy_changes": copy_changes,
     "delete_paths": sorted(set(delete_paths)),
 }
-
 md_lines = [
     f"# 中文版技能仓同步差异报告（{now_iso}）",
     "",

@@ -8,10 +8,10 @@ INV_FILE="$STATE_DIR/tutorial_init_inventory.json"
 
 mkdir -p "$STATE_DIR"
 
-# 1. 硬性防呆检查（已完成首次生成则直接阻断）
+# 1. 硬性防呆检查（必须已完成 /init-zh-skills，且未完成过 /run-tutorial）
 (cd "$ROOT_DIR" && python3 "$ROOT_DIR/workflow/scripts/guard.py" --config "$CONFIG_FILE" --action init-tutorial)
 
-# 2. 盘点上游子仓当前 Commit 与文件清单
+# 2. 盘点中文版技能子仓（mattpocock-skills-zh）作为教程的直接输入源
 python3 - "$ROOT_DIR" "$CONFIG_FILE" "$INV_FILE" << 'PYEOF'
 import json
 import os
@@ -24,32 +24,33 @@ root_dir = Path(sys.argv[1])
 cfg = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 inv_path = Path(sys.argv[3])
 
-up_dir = root_dir / cfg["upstream"]["path"]
-up_branch = cfg["upstream"]["branch"]
-
-subprocess.run(["git", "-C", str(up_dir), "fetch", "origin", up_branch], check=False)
-subprocess.run(["git", "-C", str(up_dir), "checkout", up_branch], check=False)
-subprocess.run(["git", "-C", str(up_dir), "pull", "--ff-only", "origin", up_branch], check=False)
-
-sha = subprocess.check_output(["git", "-C", str(up_dir), "rev-parse", "HEAD"], text=True).strip()
+zh_dir = root_dir / cfg["zh_skills"]["path"]
+zh_meta = json.loads((zh_dir / cfg["zh_skills"]["meta_file"]).read_text(encoding="utf-8"))
+zh_sha = subprocess.check_output(["git", "-C", str(zh_dir), "rev-parse", "HEAD"], text=True).strip()
 
 files = []
-for cur_root, dirs, filenames in os.walk(up_dir):
+for cur_root, dirs, filenames in os.walk(zh_dir):
     dirs[:] = sorted(d for d in dirs if d not in {".git", "node_modules", "__pycache__", ".venv"})
     for fn in sorted(filenames):
-        files.append(str((Path(cur_root) / fn).relative_to(up_dir)))
+        if fn == cfg["zh_skills"]["meta_file"]:
+            continue
+        files.append(str((Path(cur_root) / fn).relative_to(zh_dir)))
 
 inventory = {
     "generated_at": datetime.now(timezone.utc).isoformat(),
-    "upstream_url": cfg["upstream"]["url"],
-    "upstream_path": cfg["upstream"]["path"],
-    "upstream_sha": sha,
-    "tutorial_path": cfg["tutorial"]["path"],
+    "source_repo": "zh_skills",
     "zh_skills_url": cfg["zh_skills"]["url"],
     "zh_skills_slug": cfg["zh_skills"]["github_slug"],
+    "zh_skills_path": cfg["zh_skills"]["path"],
+    "zh_skills_sha": zh_sha,
+    "upstream_sha": zh_meta.get("last_synced_sha", "unknown"),
+    "tutorial_path": cfg["tutorial"]["path"],
     "file_count": len(files),
     "files": files,
 }
 inv_path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"OK: 上游子仓 @ {sha[:12]}（共 {len(files)} 个文件），清单已写入 {inv_path.relative_to(root_dir)}")
+print(
+    f"OK: 已盘点中文版技能仓 @ {zh_sha[:12]}（对应上游 {inventory['upstream_sha'][:12]}，共 {len(files)} 个文件），"
+    f"清单已写入 {inv_path.relative_to(root_dir)}"
+)
 PYEOF

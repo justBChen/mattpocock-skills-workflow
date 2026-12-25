@@ -8,10 +8,8 @@ INV_FILE="$STATE_DIR/zh_init_inventory.json"
 
 mkdir -p "$STATE_DIR"
 
-# 1. 硬性防呆检查（已完成首次迁移则直接阻断）
 (cd "$ROOT_DIR" && python3 "$ROOT_DIR/workflow/scripts/guard.py" --config "$CONFIG_FILE" --action init-zh)
 
-# 2. 扫描上游子仓并分类待迁移文件
 python3 - "$ROOT_DIR" "$CONFIG_FILE" "$INV_FILE" << 'PYEOF'
 import json
 import os
@@ -34,20 +32,15 @@ subprocess.run(["git", "-C", str(up_dir), "pull", "--ff-only", "origin", up_bran
 
 sha = subprocess.check_output(["git", "-C", str(up_dir), "rev-parse", "HEAD"], text=True).strip()
 
-translate_files = []
-localize_json_files = []
-copy_exact_files = []
-
+translate_files, localize_json_files, copy_exact_files = [], [], []
 for cur_root, dirs, filenames in os.walk(up_dir):
     rel_dir = Path(cur_root).relative_to(up_dir)
-    pruned = []
-    for d in sorted(dirs):
-        rel_sub = str(rel_dir / d) if str(rel_dir) != "." else d
-        if d in {".git", "node_modules", "__pycache__", ".venv"} or d in exclude_paths or rel_sub in exclude_paths:
-            continue
-        pruned.append(d)
-    dirs[:] = pruned
-
+    dirs[:] = [
+        d for d in sorted(dirs)
+        if d not in {".git", "node_modules", "__pycache__", ".venv"}
+        and d not in exclude_paths
+        and (str(rel_dir / d) if str(rel_dir) != "." else d) not in exclude_paths
+    ]
     for fn in sorted(filenames):
         rel_file = str(rel_dir / fn) if str(rel_dir) != "." else fn
         if rel_file in exclude_paths:
@@ -68,18 +61,11 @@ inventory = {
     "zh_skills_path": cfg["zh_skills"]["path"],
     "zh_skills_url": cfg["zh_skills"]["url"],
     "zh_skills_slug": cfg["zh_skills"]["github_slug"],
-    "counts": {
-        "translate": len(translate_files),
-        "localize_json": len(localize_json_files),
-        "copy_exact": len(copy_exact_files),
-    },
+    "counts": {"translate": len(translate_files), "localize_json": len(localize_json_files), "copy_exact": len(copy_exact_files)},
     "translate_files": translate_files,
     "localize_json_files": localize_json_files,
     "copy_exact_files": copy_exact_files,
 }
 inv_path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(
-    f"OK: 上游子仓 @ {sha[:12]} | 待翻译文档: {len(translate_files)} | "
-    f"说明型JSON: {len(localize_json_files)} | 原样复制: {len(copy_exact_files)}"
-)
+print(f"OK: 上游子仓 @ {sha[:12]} | 待翻译文档: {len(translate_files)} | 说明型JSON: {len(localize_json_files)} | 原样复制: {len(copy_exact_files)}")
 PYEOF

@@ -7,7 +7,7 @@
     "path": "workspace/repos/mattpocock-skills"
   },
   "zh_skills": {
-    "url": "git@github.com:justBChen/mattpocock-skills-zh.git",
+    "url": "https://github.com/justBChen/mattpocock-skills-zh.git",
     "github_slug": "justBChen/mattpocock-skills-zh",
     "branch": "main",
     "path": "workspace/output/mattpocock-skills-zh",
@@ -20,7 +20,7 @@
     ]
   },
   "tutorial": {
-    "url": "git@github.com:justBChen/mattpocock-skills-tutorial.git",
+    "url": "https://github.com/justBChen/mattpocock-skills-tutorial.git",
     "github_slug": "justBChen/mattpocock-skills-tutorial",
     "branch": "main",
     "path": "workspace/output/mattpocock-skills-tutorial",

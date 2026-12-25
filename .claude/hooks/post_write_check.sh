@@ -19,7 +19,6 @@ if [[ -z "$TARGET_FILE" || ! -f "$TARGET_FILE" ]]; then
   exit 0
 fi
 
-# 1. 中文教程产出子仓校验
 if [[ "$TARGET_FILE" == *"workspace/output/mattpocock-skills-tutorial/"*.md ]]; then
   if ! OUTPUT="$(python3 "$ROOT_DIR/workflow/scripts/check_style.py" "$TARGET_FILE" 2>&1)"; then
     echo "$OUTPUT" >&2
@@ -29,7 +28,6 @@ if [[ "$TARGET_FILE" == *"workspace/output/mattpocock-skills-tutorial/"*.md ]]; 
   exit 0
 fi
 
-# 2. 中文版技能产出子仓校验
 if [[ "$TARGET_FILE" == *"workspace/output/mattpocock-skills-zh/"* ]]; then
   if [[ "$TARGET_FILE" == *.md || "$TARGET_FILE" == *.mdx || "$TARGET_FILE" == *.json ]]; then
     if ! OUTPUT="$(cd "$ROOT_DIR" && python3 "$ROOT_DIR/workflow/scripts/check_zh_skills.py" --config "$ROOT_DIR/workflow/config.json" --file "$TARGET_FILE" 2>&1)"; then

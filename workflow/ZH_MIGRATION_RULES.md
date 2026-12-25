@@ -21,4 +21,4 @@
 
 ## 4. 同步基准文件（`.zh-sync-meta.json`）
 
-放在 `workspace/output/mattpocock-skills-zh/.zh-sync-meta.json`，仅在首次全量迁移或增量同步**全部校验通过后**才写入/更新，作为防呆锁与下次增量对比的唯一基准 Commit SHA。
+放在 `workspace/output/mattpocock-skills-zh/.zh-sync-meta.json`，仅在首次全量迁移或增量同步**全部校验通过后**才写入/更新，作为防呆锁、下游教程的前置依赖以及下次增量对比的唯一基准 Commit SHA。

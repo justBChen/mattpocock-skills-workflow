@@ -9,10 +9,10 @@ DIFF_MD="$STATE_DIR/tutorial_sync_diff.md"
 
 mkdir -p "$STATE_DIR"
 
-# 1. 硬性防呆检查（未完成首次生成则直接阻断）
+# 1. 硬性防呆检查（必须已完成首次教程生成，且中文版已同步到上游最新）
 (cd "$ROOT_DIR" && python3 "$ROOT_DIR/workflow/scripts/guard.py" --config "$CONFIG_FILE" --action sync-tutorial)
 
-# 2. 拉取上游子仓更新并对比基准 SHA
+# 2. 对比中文版技能仓（mattpocock-skills-zh）自上次教程同步以来的变更
 python3 - "$ROOT_DIR" "$CONFIG_FILE" "$DIFF_JSON" "$DIFF_MD" << 'PYEOF'
 import json
 import subprocess
@@ -25,37 +25,39 @@ cfg = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 diff_json_path = Path(sys.argv[3])
 diff_md_path = Path(sys.argv[4])
 
-up_dir = root_dir / cfg["upstream"]["path"]
-up_branch = cfg["upstream"]["branch"]
+zh_dir = root_dir / cfg["zh_skills"]["path"]
 tut_dir = root_dir / cfg["tutorial"]["path"]
-meta_path = tut_dir / cfg["tutorial"]["meta_file"]
+zh_meta = json.loads((zh_dir / cfg["zh_skills"]["meta_file"]).read_text(encoding="utf-8"))
+tut_meta = json.loads((tut_dir / cfg["tutorial"]["meta_file"]).read_text(encoding="utf-8"))
 
-meta = json.loads(meta_path.read_text(encoding="utf-8"))
-old_sha = meta["last_synced_sha"]
-
-subprocess.run(["git", "-C", str(up_dir), "fetch", "origin", up_branch], check=True)
-subprocess.run(["git", "-C", str(up_dir), "checkout", up_branch], check=False)
-subprocess.run(["git", "-C", str(up_dir), "reset", "--hard", f"origin/{up_branch}"], check=True)
-
-new_sha = subprocess.check_output(["git", "-C", str(up_dir), "rev-parse", "HEAD"], text=True).strip()
+old_zh_sha = tut_meta["last_synced_zh_sha"]
+new_zh_sha = subprocess.check_output(["git", "-C", str(zh_dir), "rev-parse", "HEAD"], text=True).strip()
 now_iso = datetime.now(timezone.utc).isoformat()
 
-if old_sha == new_sha:
-    res = {"checked_at": now_iso, "has_changes": False, "old_sha": old_sha, "new_sha": new_sha, "commits": [], "changes": []}
+if old_zh_sha == new_zh_sha:
+    res = {
+        "checked_at": now_iso, "has_changes": False,
+        "old_zh_sha": old_zh_sha, "new_zh_sha": new_zh_sha,
+        "upstream_sha": zh_meta.get("last_synced_sha", "unknown"),
+        "commits": [], "changes": [],
+    }
     diff_json_path.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    diff_md_path.write_text(f"# 教程上游同步差异报告（{now_iso}）\n\n上游保持在 `{new_sha[:12]}`，无新提交。\n", encoding="utf-8")
-    print("NO_CHANGES: 上游仓库无新提交，教程已是最新。")
+    diff_md_path.write_text(f"# 教程增量同步差异报告（{now_iso}）\n\n中文版项目保持在 `{new_zh_sha[:12]}`，无新提交。\n", encoding="utf-8")
+    print("NO_CHANGES: 中文版项目无新提交，教程已是最新。")
     sys.exit(0)
 
-raw_log = subprocess.check_output(["git", "-C", str(up_dir), "log", "--oneline", f"{old_sha}..{new_sha}"], text=True).strip()
+raw_log = subprocess.check_output(["git", "-C", str(zh_dir), "log", "--oneline", f"{old_zh_sha}..{new_zh_sha}"], text=True).strip()
 commits = [l for l in raw_log.splitlines() if l.strip()]
-raw_diff = subprocess.check_output(["git", "-C", str(up_dir), "diff", "--name-status", f"{old_sha}..{new_sha}"], text=True).strip()
+raw_diff = subprocess.check_output(["git", "-C", str(zh_dir), "diff", "--name-status", f"{old_zh_sha}..{new_zh_sha}"], text=True).strip()
 
 changes = []
 for line in raw_diff.splitlines():
     parts = line.split("\t")
     if len(parts) >= 2:
         st = parts[0]
+        target = parts[2] if (st.startswith("R") and len(parts) >= 3) else parts[1]
+        if target == cfg["zh_skills"]["meta_file"]:
+            continue
         if st.startswith("R") and len(parts) >= 3:
             changes.append({"status": st, "old_path": parts[1], "path": parts[2]})
         else:
@@ -64,18 +66,19 @@ for line in raw_diff.splitlines():
 res = {
     "checked_at": now_iso,
     "has_changes": bool(changes),
-    "upstream_path": cfg["upstream"]["path"],
+    "zh_skills_path": cfg["zh_skills"]["path"],
     "tutorial_path": cfg["tutorial"]["path"],
-    "old_sha": old_sha,
-    "new_sha": new_sha,
+    "old_zh_sha": old_zh_sha,
+    "new_zh_sha": new_zh_sha,
+    "upstream_sha": zh_meta.get("last_synced_sha", "unknown"),
     "commits": commits,
     "changes": changes,
 }
 
 md_lines = [
-    f"# 教程上游同步差异报告（{now_iso}）",
+    f"# 教程增量同步差异报告（基于中文版 {now_iso}）",
     "",
-    f"- 变更范围: `{old_sha[:12]}` -> `{new_sha[:12]}`（{len(commits)} 条提交，{len(changes)} 个文件变动）",
+    f"- 中文版变更范围: `{old_zh_sha[:12]}` -> `{new_zh_sha[:12]}`（对应上游 `{res['upstream_sha'][:12]}`，{len(commits)} 条提交，{len(changes)} 个文件变动）",
     "## 提交记录",
     *[f"- {c}" for c in commits[:30]],
     "## 变动文件",
@@ -84,5 +87,8 @@ md_lines = [
 ]
 diff_json_path.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 diff_md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
-print("CHANGES_DETECTED: 已写入 workspace/state/tutorial_sync_diff.json 和 tutorial_sync_diff.md")
+if res["has_changes"]:
+    print("CHANGES_DETECTED: 已写入 workspace/state/tutorial_sync_diff.json 和 tutorial_sync_diff.md")
+else:
+    print("NO_CHANGES: 中文版仅元数据变动，教程无需修改。")
 PYEOF

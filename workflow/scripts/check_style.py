@@ -24,7 +24,6 @@ def check_file(path: Path) -> list[str]:
 
     in_code_block = False
     prose_lines: list[str] = []
-
     for idx, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
         if stripped.startswith("```"):
@@ -32,15 +31,12 @@ def check_file(path: Path) -> list[str]:
             continue
         if in_code_block:
             continue
-
         m_a = ANALOGY_RE.search(line)
         if m_a:
             issues.append(f"{path}:{idx}: 命中禁用类比表达「{m_a.group(0)}」 -> {stripped[:80]}")
-
         m_p = PLACEHOLDER_RE.search(line)
         if m_p:
             issues.append(f"{path}:{idx}: 命中未完成占位符「{m_p.group(0)}」 -> {stripped[:80]}")
-
         cleaned = URL_RE.sub("", MD_LINK_URL_RE.sub("]", INLINE_CODE_RE.sub("", line)))
         prose_lines.append(cleaned)
 
@@ -50,9 +46,7 @@ def check_file(path: Path) -> list[str]:
     if cjk < 30:
         issues.append(f"{path}: 中文字符数过少（仅 {cjk} 字），所有教程文档必须使用简体中文。")
     elif (cjk + eng) > 0 and (cjk / (cjk + eng)) < 0.45:
-        issues.append(
-            f"{path}: 非代码正文中文占比偏低（中文 {cjk} 字 vs 英文词 {eng} 个），疑似存在大段未翻译英文。"
-        )
+        issues.append(f"{path}: 非代码正文中文占比偏低（中文 {cjk} 字 vs 英文词 {eng} 个），疑似存在大段未翻译英文。")
     return issues
 
 
@@ -60,7 +54,6 @@ def main() -> int:
     if len(sys.argv) < 2:
         print("Usage: check_style.py <file_or_dir> [...]", file=sys.stderr)
         return 2
-
     targets: list[Path] = []
     for arg in sys.argv[1:]:
         p = Path(arg)
@@ -70,17 +63,14 @@ def main() -> int:
                     targets.append(md)
         elif p.is_file() and p.suffix == ".md":
             targets.append(p)
-
-    all_issues: list[str] = []
+    all_issues = []
     for t in targets:
         all_issues.extend(check_file(t))
-
     if all_issues:
         print("STYLE CHECK FAILED:", file=sys.stderr)
         for item in all_issues:
             print(f"  - {item}", file=sys.stderr)
         return 1
-
     print(f"ALL PASSED ({len(targets)} markdown file(s) checked).")
     return 0
 

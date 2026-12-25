@@ -13,7 +13,6 @@ fi
 
 python3 - "$ROOT_DIR" "$CONFIG_FILE" << 'PYEOF'
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,11 +23,7 @@ cfg = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 
 
 def ensure_non_empty_remote(url: str, branch: str, title: str) -> None:
-    res = subprocess.run(
-        ["git", "ls-remote", "--heads", url],
-        capture_output=True,
-        text=True,
-    )
+    res = subprocess.run(["git", "ls-remote", "--heads", url], capture_output=True, text=True)
     if res.returncode != 0:
         print(f"ERROR: 无法访问远端仓库 {url}，请检查网络或 Git 鉴权：\n{res.stderr}", file=sys.stderr)
         sys.exit(2)
@@ -68,4 +63,4 @@ PYEOF
 
 bash "$ROOT_DIR/.claude/hooks/reinject_context.sh" > /dev/null
 echo ""
-echo "全部 3 个子仓挂载与环境自检完成！接下来可启动 claude，推荐先执行 /init-zh-skills，再执行 /run-tutorial。"
+echo "全部 3 个子仓挂载与环境自检完成！启动 claude 后请先执行 /init-zh-skills，再执行 /run-tutorial。"
