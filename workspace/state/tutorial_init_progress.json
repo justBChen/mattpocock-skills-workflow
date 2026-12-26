@@ -1,6 +1,10 @@
 {
   "schema_version": 1,
-  "current_phase": "idle",
+  "current_phase": "completed",
+  "completed_at": "2026-12-26T02:20:00+08:00",
+  "tutorial_commit": "d6ce9f0",
+  "tutorial_pushed": true,
+  "outline": "workspace/state/outline.md",
   "phases": [
     "idle",
     "prep_and_inventory",
@@ -10,5 +14,134 @@
     "finalize_and_handoff",
     "completed"
   ],
-  "tasks": []
+  "zh_skills_sha": "120a9c5df19f1f28c102212290db8a94cc9f344b",
+  "upstream_sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "inventory": "workspace/state/tutorial_init_inventory.json",
+  "tasks": [
+    {
+      "id": "repo_core_1",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/repo_core_1.md",
+      "scope": "根目录文档（AGENTS/README/GLOSSARY/SCOPE/CONTRIBUTING/CHANGELOG）、package.json、.agents/、.claude-plugin/：仓库总体架构、插件打包与安装机制（由 repo_core 拆分，原批次因 API 内容审查错误失败且无产出）"
+    },
+    {
+      "id": "repo_core_2",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/repo_core_2.md",
+      "scope": "scripts/ 4 个脚本、.github/ISSUE_TEMPLATE 3 个文件、.out-of-scope/ 12 个文件：frontmatter 校验、版本同步脚本、范围外决策（由 repo_core 拆分）"
+    },
+    {
+      "id": "skills_engineering_a",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/skills_engineering_a.md",
+      "scope": "skills/engineering/README.md 与 ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs 六个技能，及 docs/engineering 对应 6 篇文档"
+    },
+    {
+      "id": "skills_engineering_b",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/skills_engineering_b.md",
+      "scope": "implement、implement-spec、improve-codebase-architecture、pr、prototype、research 六个技能，及 docs/engineering 对应 6 篇文档"
+    },
+    {
+      "id": "skills_engineering_c",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/skills_engineering_c.md",
+      "scope": "retro、setup-matt-pocock-skills、tdd 三个技能，及 docs/engineering 对应 3 篇文档"
+    },
+    {
+      "id": "skills_engineering_d",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/skills_engineering_d.md",
+      "scope": "to-spec、to-tickets、triage、wayfinder、wizard 五个技能，及 docs/engineering 对应 5 篇文档与 resolving-merge-conflicts.md、docs/agents/triage-labels.md"
+    },
+    {
+      "id": "skills_productivity",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/skills_productivity.md",
+      "scope": "skills/productivity 全部 7 个技能（grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents）与 README，及 docs/productivity 对应 7 篇文档"
+    },
+    {
+      "id": "skills_misc",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/skills_misc.md",
+      "scope": "skills/misc 全部 3 个技能（git-guardrails-claude-code、migrate-to-shoehorn、scaffold-exercises）与 README、skills/deprecated/README.md"
+    },
+    {
+      "id": "skills_inprogress",
+      "type": "analyze",
+      "status": "done",
+      "facts_file": "workspace/state/facts/skills_inprogress.md",
+      "scope": "skills/in-progress 全部 9 个在建技能（claude-handoff、ea、loop-me、perfect-docs、setup-ts-deep-modules、software-factory、writing-beats、writing-fragments、writing-shape）与 README"
+    },
+    {
+      "id": "ch_00_prep",
+      "type": "write_chapters",
+      "status": "done",
+      "target_dir": "workspace/output/mattpocock-skills-tutorial/00-入门准备/",
+      "chapters": 5,
+      "facts": ["repo_core_1", "repo_core_2", "skills_misc"]
+    },
+    {
+      "id": "ch_01_quickstart",
+      "type": "write_chapters",
+      "status": "done",
+      "target_dir": "workspace/output/mattpocock-skills-tutorial/01-快速上手/",
+      "chapters": 3,
+      "facts": ["repo_core_1", "skills_engineering_a", "skills_engineering_d", "skills_productivity", "全部九份（速查表章）"]
+    },
+    {
+      "id": "ch_02_principles",
+      "type": "write_chapters",
+      "status": "done",
+      "target_dir": "workspace/output/mattpocock-skills-tutorial/02-核心原理与机制/",
+      "chapters": 6,
+      "facts": ["repo_core_1", "repo_core_2", "skills_engineering_a", "skills_engineering_b", "skills_engineering_c", "skills_productivity"]
+    },
+    {
+      "id": "ch_03_modules",
+      "type": "write_chapters",
+      "status": "done",
+      "target_dir": "workspace/output/mattpocock-skills-tutorial/03-模块拆解与组合实战/",
+      "chapters": 7,
+      "facts": ["全部九份按章对应"]
+    },
+    {
+      "id": "ch_04_advanced",
+      "type": "write_chapters",
+      "status": "done",
+      "target_dir": "workspace/output/mattpocock-skills-tutorial/04-进阶定制与工程化/",
+      "chapters": 4,
+      "facts": ["skills_productivity", "repo_core_1", "repo_core_2", "skills_misc", "skills_engineering_a/b/c/d"]
+    },
+    {
+      "id": "ch_appendix",
+      "type": "write_chapters",
+      "status": "done",
+      "target_dir": "workspace/output/mattpocock-skills-tutorial/appendix/",
+      "chapters": 1,
+      "facts": ["全部九份术语清单"]
+    },
+    {
+      "id": "ch_readme",
+      "type": "write_chapters",
+      "status": "done",
+      "target_dir": "workspace/output/mattpocock-skills-tutorial/",
+      "chapters": 1,
+      "note": "README.md 总入口已写并通过校验；全局 check_style ALL PASSED（27 文件），断链检查 0 断链（修复 02 层 23 处：18 处跨层链接层级错误、5 处引文内仓内链接改行内代码）"
+    },
+    {
+      "id": "global_review",
+      "type": "review",
+      "status": "done",
+      "note": "四批审校（第三批因 API 错误拆分重试）共返回约 139 处问题全部修复：第一批 22、第二批 42+1、03a 批 35、03b 批 26、第四批 29、内部状态泄漏 18 处清除。最终复检：check_style 27 文件 ALL PASSED、内部链接 208 断链 0、泄漏 0、比喻残留 0、译名残留 59 处均为合法引用语境"
+    }
+  ]
 }
