@@ -9,6 +9,14 @@ ANALOGY_RE = re.compile(
     r"就像|好比|犹如|宛如|仿佛|如同|打个比方|打比方|比作|类似于|相当于|可以理解为|本质上就是一个"
 )
 PLACEHOLDER_RE = re.compile(r"\bTODO\b|\bFIXME\b|\bTBD\b|\[待补充\]|\[插入.*?\]")
+CITATION_RE = re.compile(
+    r"出处\s*[:：]"          # 出处：xxx
+    r"|\(\s*出处"            # （出处 xxx
+    r"|（\s*出处"
+    r"|\|\s*出处\s*\|"       # 表格的「出处」列
+    r"|第\s*\d+\s*(?:至|到|[-~])\s*\d+\s*行"   # 第 N 至 M 行
+    r"|第\s*\d+\s*行"                          # 第 N 行
+)
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 URL_RE = re.compile(r"https?://\S+")
 MD_LINK_URL_RE = re.compile(r"\]\([^)]+\)")
@@ -37,6 +45,9 @@ def check_file(path: Path) -> list[str]:
         m_p = PLACEHOLDER_RE.search(line)
         if m_p:
             issues.append(f"{path}:{idx}: 命中未完成占位符「{m_p.group(0)}」 -> {stripped[:80]}")
+        m_c = CITATION_RE.search(line)
+        if m_c:
+            issues.append(f"{path}:{idx}: 命中出处括注或行号定位「{m_c.group(0)}」，教程正文禁止出现 -> {stripped[:80]}")
         cleaned = URL_RE.sub("", MD_LINK_URL_RE.sub("]", INLINE_CODE_RE.sub("", line)))
         prose_lines.append(cleaned)
 

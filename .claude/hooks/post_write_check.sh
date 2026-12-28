@@ -22,7 +22,7 @@ fi
 if [[ "$TARGET_FILE" == *"workspace/output/mattpocock-skills-tutorial/"*.md ]]; then
   if ! OUTPUT="$(python3 "$ROOT_DIR/workflow/scripts/check_style.py" "$TARGET_FILE" 2>&1)"; then
     echo "$OUTPUT" >&2
-    echo "请立即修复上述教程风格问题（全中文、无类比词、无占位符、无自造新词）后重新保存。" >&2
+    echo "请立即修复上述教程风格问题（全中文、无类比词、无占位符、无自造新词、无出处括注与行号定位）后重新保存。" >&2
     exit 2
   fi
   exit 0
