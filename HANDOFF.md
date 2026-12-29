@@ -77,6 +77,16 @@
 
 映射表用法：变动文件命中左列哪一行，就复查右列对应章节；右列章节只改受影响的部分，不动无关内容。变动只涉及错别字修正或纯排版时，可以判定教程无需更新，但要把这个判断记进 `workspace/state/decisions.md`。
 
+## 中文版围栏模板中文化修正（2026-12-29）
+
+- 起因：用户发现中文版 `setup-matt-pocock-skills/SKILL.md` 写进 `CLAUDE.md`/`AGENTS.md` 的 `## Agent skills` 模板块仍是英文。核实为首次迁移"代码围栏内容一律不改动"口径对 markdown 文字模板过宽所致（与上游逐字一致，非漏翻），且与仓内已中文化的 to-spec/to-tickets/issue-tracker 种子模板不一致。
+- 修正内容：中文版仓 19 处 markdown 围栏文字模板（12 个技能文件）全部译为中文，保留标签值（ready-for-agent 等）、字段名（Status: 等）、占位符花括号结构；12 组节名引用联动修复（wayfinder 的 SKILL.md 与 docs 页、三份种子模板、setup、pr、triage、teach 等），顺带修复了"8 处不一致"的第 1 处（wayfinder 找英文节名 "Wayfinding operations" 对中文模板「寻路操作」）。
+- 关键节名对照：`## Agent skills` 改 `## 智能体技能`、`### Issue tracker` 改 `### Issue 跟踪器`、`### Triage labels` 改 `### Triage 标签`、`### Domain docs` 改 `### 领域文档`、pr 模板 `Summary/Evidence/Merge Danger` 改 `摘要/证据/合并风险`、wayfinder 地图五节改 `目的地/备注/已做的决定/尚未明确/范围外`、teach 的 MISSION 四段改 `为什么/学成的样子/约束/范围外`、`## Agent Brief` 改 `## 代理任务说明`、`## Triage Notes` 改 `## 分诊记录`。
+- 行为后果（教程缺陷汇总章已登记）：中文版 setup 现在按 `## 智能体技能` 查找已有块，此前用英文上游版跑过 setup 的仓库留有 `## Agent skills` 旧块时不会被识别，会新增中文块，需手工删旧块或改旧块标题。
+- 规范固化：`workflow/ZH_MIGRATION_RULES.md` 第 2 节新增第 4 条（markdown 围栏文字模板必须译中及保留项）与第 5 条（模板节名引用联动与 grep 复查），第 1 节第 3 条明确可执行代码围栏不译。
+- 教程联动：8 个教程文件同步更新（02 层 01/03/05 章、03 层 02/05/06 章、04 层 04 章、术语表），缺陷汇总章的 8 处不一致改为"2 处已修复、6 处现存"，编号体系保持不变。
+- 校验：中文版仓全量 `check_zh_skills.py` ALL PASSED（133 文件）；教程仓全量 `check_style.py` ALL PASSED（27 文件）；旧模板痕迹与节名错位 grep 零残留。
+
 ## 防呆锁状态
 
 - `/init-zh-skills` 与 `/run-tutorial` 均已成功运行一次，**禁止再次运行**
