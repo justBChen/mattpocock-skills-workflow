@@ -87,6 +87,14 @@
 - 教程联动：8 个教程文件同步更新（02 层 01/03/05 章、03 层 02/05/06 章、04 层 04 章、术语表），缺陷汇总章的 8 处不一致改为"2 处已修复、6 处现存"，编号体系保持不变。
 - 校验：中文版仓全量 `check_zh_skills.py` ALL PASSED（133 文件）；教程仓全量 `check_style.py` ALL PASSED（27 文件）；旧模板痕迹与节名错位 grep 零残留。
 
+## plain-talk 润色重构分支（2026-12-30，待验收）
+
+- 起因：用户反馈中文版技能仓翻译生硬、教程晦涩难读，要求按 plain-talk-explainer 风格在不影响功能的前提下重构润色，成果放新分支。
+- 中文版仓分支 `polish/plain-talk`（提交 `bca0f36`，已推送远端）：108 个文件、828 行等量句子级改写（拆长定语链、被动改主动、指代明确化、删套话）；功能面零改动（frontmatter 含 description、全部标题节名、代码围栏、行内代码、标签值、命令、canonical-block 经危险行扫描确认未动）；CHANGELOG 历史存档未动；顺带清掉三处源文遗留比喻（"是墙纸""移动的目标""掷硬币"）。全量校验 ALL PASSED（133 文件）。PR 入口：https://github.com/justBChen/mattpocock-skills-zh/pull/new/polish/plain-talk
+- 教程仓分支 `polish/plain-talk`：27 个文件按 plain-talk 风格重构（真实处境切入、因果链讲透、讲解段落散文化；速查表 27 行、缺陷表 17 条 issue、术语表 297 条、45 条规则编号等查阅型结构原样保留）；约 50 处失效引文按润色后源文件逐字更新并机器校验；终检 check_style ALL PASSED、断链 0、比喻/破折号/箭头 0。
+- 风格取舍决策（详见 decisions.md）：plain-talk 的"极简类比"许可不采用（项目红线禁一切类比，从严）；SKILL.md 指令结构保留（功能精确性优先）；frontmatter description 属功能字段不润色。
+- 待办：用户验收两分支后合并回各仓 main；合并后主仓登记两个子模块 gitlink 并更新本节状态。主仓在分支合并前不登记子模块指针（当前主仓 gitlink 仍指向两仓 main 的提交）。
+
 ## 防呆锁状态
 
 - `/init-zh-skills` 与 `/run-tutorial` 均已成功运行一次，**禁止再次运行**
